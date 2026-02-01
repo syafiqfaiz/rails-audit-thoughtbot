@@ -1,11 +1,8 @@
----
-name: rails-audit-thoughtbot
-description: Perform comprehensive code audits of Ruby on Rails applications based on thoughtbot best practices. Use this skill when the user requests a code audit, code review, quality assessment, or analysis of a Rails application. The skill analyzes the entire codebase focusing on testing practices (RSpec), security vulnerabilities, code design (skinny controllers, domain models, PORO with ActiveModel), Rails conventions, database optimization, and Ruby best practices. Outputs a detailed markdown audit report grouped by category (Testing, Security, Models, Controllers, Code Design, Views) with severity levels (Critical, High, Medium, Low) within each category.
----
-
-# Rails Audit Skill (thoughtbot Best Practices)
+# Rails Audit for Gemini CLI (thoughtbot Best Practices)
 
 Perform comprehensive Ruby on Rails application audits based on thoughtbot's Ruby Science and Testing Rails best practices, with emphasis on Plain Old Ruby Objects (POROs) over Service Objects.
+
+This context file configures Gemini CLI to act as an expert Rails auditor.
 
 ## Audit Scope
 
@@ -116,7 +113,7 @@ For each Ruby file in `app/`:
 
 ## Analysis Commands
 
-Use these bash patterns for file discovery:
+Use these bash patterns for file discovery (Gemini CLI can execute shell commands):
 
 ```bash
 # Find all Ruby files by type
@@ -137,4 +134,4 @@ find app -name "*.rb" -exec wc -l {} + | awk '$1 > 200'
 
 ## Report Output
 
-Always save the audit report to `/mnt/user-data/outputs/RAILS_AUDIT_REPORT.md` and present it to the user.
+Always save the audit report to `RAILS_AUDIT_REPORT.md` in the current directory and present a summary to the user.
