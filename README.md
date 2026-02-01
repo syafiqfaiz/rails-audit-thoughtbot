@@ -1,10 +1,10 @@
-# Rails Audit Skill (thoughtbot Best Practices)
+# Rails Audit for Gemini CLI (thoughtbot Best Practices)
 
-A [Claude Code][claude-code] skill that performs comprehensive code audits of
+A [Gemini CLI][gemini-cli] agent configuration that performs comprehensive code audits of
 Ruby on Rails applications based on [thoughtbot's][thoughtbot] Ruby Science and
 Testing Rails best practices.
 
-[claude-code]: https://docs.anthropic.com/en/docs/claude-code
+[gemini-cli]: https://github.com/google-gemini/gemini-cli
 [thoughtbot]: https://thoughtbot.com
 
 ## Quick links
@@ -29,7 +29,7 @@ Testing Rails best practices.
 
 ## Overview
 
-This skill analyses Rails applications and generates detailed audit reports
+This agent analyses Rails applications and generates detailed audit reports
 covering:
 
 - Testing practices (RSpec)
@@ -41,49 +41,52 @@ covering:
 
 ## Installation
 
-Copy the skill directory to your Claude Code skills folder:
+Gemini CLI automatically detects the `GEMINI.md` file in the current directory.
 
-```bash
-cp -r rails-audit-thoughtbot ~/.claude/skills/
-```
+1. Install Gemini CLI:
+   ```bash
+   npm install -g @google/gemini-cli
+   ```
 
-Or clone directly:
-
-```bash
-git clone https://github.com/thoughtbot/rails-audit-thoughtbot ~/.claude/skills/rails-audit-thoughtbot
-```
+2. Clone this repository or copy the `GEMINI.md` file and `references/` directory to your Rails project root.
 
 ## Usage
 
-If you are in your terminal and not in a Claude session, you can invoke the 
-skill directly by using the below. You need to be in the root directory of your 
-Rails project.
+Navigate to your Rails project root (where `GEMINI.md` is located) and start Gemini CLI:
+
+```bash
+gemini
+```
+
+Once inside the session, you can ask for an audit:
+
+```
+Run a full application audit
+```
+
+or
+
+```
+Audit the controllers
+```
+
+Gemini CLI will use the instructions in `GEMINI.md` to analyze your codebase.
 
 ### Full application audit
 
-```
-claude audit
-```
-
-If you are in a Claude session, you can reference the skill directly:
-
-```
-/rails-audit-thoughtbot
+```bash
+gemini -p "Run a full application audit"
 ```
 
 ### Targeted audit
 
-In a Claude session you can also run targeted audits:
-
+```bash
+gemini -p "Audit the app/models directory"
 ```
-/rails-audit-thoughtbot audit controllers
-```
-
-This focuses the audit on specific files or directories.
 
 ## Reference materials
 
-The skill includes reference documentation based on thoughtbot best practices. 
+The agent includes reference documentation based on thoughtbot best practices.
 All the materials are compacted information from the two books mentioned above.
 
 Recommendations of PORO objects are based on different thoughtbot sources and
@@ -112,13 +115,13 @@ new detection rules:
 
 ## License
 
-This skill is open source and available under the [MIT License](LICENSE).
+This agent is open source and available under the [MIT License](LICENSE).
 
 ## About thoughtbot
 
 ![thoughtbot](https://thoughtbot.com/thoughtbot-logo-for-readmes.svg)
 
-This skill is inspired by and based on thoughtbot's excellent guides:
+This agent is inspired by and based on thoughtbot's excellent guides:
 
 - [Ruby Science](https://github.com/thoughtbot/ruby-science)
 - [Testing Rails](https://github.com/thoughtbot/testing-rails)
